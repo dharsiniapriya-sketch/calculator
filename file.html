@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Derivative Calculator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#131618,#366470);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    width:400px;
+    text-align:center;
+}
+
+h2{
+    color:#333;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    margin:5px;
+    cursor:pointer;
+    color:white;
+    font-size:15px;
+}
+
+.first{background:#ff7a18;}
+.second{background:#43cea2;}
+.third{background:#6a11cb;}
+
+button:hover{
+    opacity:0.8;
+}
+
+.result{
+    margin-top:15px;
+    font-weight:bold;
+    color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Derivative Calculator</h2>
+
+<p>Enter Polynomial (Example: 3*x*x + 2*x + 1)</p>
+
+<input type="text" id="func" placeholder="Enter function">
+
+<br>
+
+<button class="first" onclick="firstDerivative()">First Derivative</button>
+<button class="second" onclick="secondDerivative()">Second Derivative</button>
+<button class="third" onclick="thirdDerivative()">Third Derivative</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function derivative(f){
+    let h = 0.0001
+    let x = 1
+    return (eval(f.replace(/x/g,`(${x+h})`)) - eval(f.replace(/x/g,`(${x})`))) / h
+}
+
+function firstDerivative(){
+    let f=document.getElementById("func").value
+    document.getElementById("result").innerHTML="First Derivative ≈ "+derivative(f)
+}
+
+function secondDerivative(){
+    let f=document.getElementById("func").value
+    let h=0.0001
+    let x=1
+    let result=(eval(f.replace(/x/g,`(${x+h})`))-2*eval(f.replace(/x/g,`(${x})`))+eval(f.replace(/x/g,`(${x-h})`)))/(h*h)
+    document.getElementById("result").innerHTML="Second Derivative ≈ "+result
+}
+
+function thirdDerivative(){
+    let f=document.getElementById("func").value
+    let h=0.0001
+    let x=1
+    let result=(eval(f.replace(/x/g,`(${x+2*h})`))-3*eval(f.replace(/x/g,`(${x+h})`))+3*eval(f.replace(/x/g,`(${x})`))-eval(f.replace(/x/g,`(${x-h})`)))/(h*h*h)
+    document.getElementById("result").innerHTML="Third Derivative ≈ "+result
+}
+
+</script>
+
+</body>
+</html>
